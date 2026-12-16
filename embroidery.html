@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embroidery - Wenga Best Tailors & Tuition Center</title>
+  <style>
+    :root { --green: #0B7A2B; --red: #D62828; --gold: #F4D13A; --navy: #14226B; --white: #ffffff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; color: var(--navy); background: var(--white); line-height: 1.6; }
+    header { background: var(--navy); text-align: center; padding: 16px; border-bottom: 5px solid var(--gold); }
+    header img { max-width: 180px; background: var(--white); border-radius: 10px; padding: 6px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+    nav a { color: var(--white); text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: 14px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    nav a:hover { background: var(--red); }
+
+    /* Banner with background photo */
+    .hero {
+      text-align: center; padding: 40px 20px; color: var(--white); animation: fadeUp 1s ease both;
+      background:
+        linear-gradient(135deg, rgba(11, 122, 43, 0.55), rgba(20, 34, 107, 0.68)),
+        url('bg-embroidery.jpg') center / cover no-repeat,
+        linear-gradient(135deg, var(--green), var(--navy));
+      min-height: 260px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .hero h1 { font-size: 34px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.5); margin-bottom: 10px; }
+    .hero p { text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.5); }
+
+    section { padding: 30px 20px; max-width: 800px; margin: auto; animation: fadeUp 1s ease both; }
+    h2 { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 12px; border-bottom: 3px solid var(--gold); display: inline-block; padding-bottom: 4px; }
+    .center { text-align: center; }
+    ul { margin: 12px 0; background: #ffffff; border-radius: 18px; box-shadow: 0 6px 18px rgba(20, 34, 107, 0.12); padding: 18px 18px 18px 40px; }
+
+    /* Slow sliding strip of samples */
+    .strip { overflow: hidden; margin-top: 10px; padding: 8px 0; }
+    .strip-track { display: flex; width: max-content; animation: stripSlide 50s linear infinite; }
+    .strip:hover .strip-track, .strip:active .strip-track { animation-play-state: paused; }
+    .strip img { height: 130px; width: auto; margin-right: 12px; border-radius: 12px; box-shadow: 0 4px 12px rgba(20, 34, 107, 0.25); cursor: pointer; display: block; }
+    @keyframes stripSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .strip { overflow-x: auto; } .strip-track { animation: none; } }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+    @media (min-width: 700px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+    .gallery figure { position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; cursor: pointer; background: linear-gradient(135deg, var(--green), var(--navy)); box-shadow: 0 6px 18px rgba(20, 34, 107, 0.2); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .gallery figure::before { content: attr(data-label); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; color: var(--white); font-weight: bold; font-size: 14px; }
+    .gallery img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .gallery figure:hover, .gallery figure:active { transform: translateY(-4px) scale(1.02); box-shadow: 0 0 14px 5px rgba(244, 209, 58, 0.8); }
+    .gallery figure:hover img { transform: scale(1.08); }
+    .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 8px; color: var(--white); font-size: 13px; font-weight: bold; text-align: center; background: linear-gradient(transparent, rgba(20, 34, 107, 0.88)); }
+    .hint { font-size: 14px; margin-top: 4px; }
+
+    /* Tap-to-enlarge viewer */
+    #viewer { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(10, 16, 55, 0.95); align-items: center; justify-content: center; flex-direction: column; padding: 16px; }
+    #viewer.open { display: flex; }
+    #viewer img { max-width: 100%; max-height: 70vh; border-radius: 14px; border: 3px solid var(--gold); }
+    #viewer p { color: var(--white); margin-top: 12px; font-weight: bold; text-align: center; }
+    #viewer .order { display: inline-block; margin-top: 12px; background: var(--green); color: var(--white); text-decoration: none; font-weight: bold; padding: 12px 22px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+    #viewer .order:active { box-shadow: 0 0 12px 4px rgba(244, 209, 58, 0.9); transform: scale(1.05); }
+    #closeViewer { position: absolute; top: 14px; right: 14px; background: var(--gold); color: var(--navy); border: 0; border-radius: 50%; width: 42px; height: 42px; font-size: 22px; font-weight: bold; cursor: pointer; }
+
+    .contact { background: #f5f5f5; text-align: center; max-width: none; }
+    .contact a { display: block; max-width: 280px; margin: 10px auto; padding: 12px; border-radius: 8px; color: var(--white); text-decoration: none; font-weight: bold; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .whatsapp { background: var(--green); font-size: 18px; }
+    .facebook { background: var(--navy); }
+    .email { background: var(--red); }
+    footer { background: var(--navy); color: var(--white); text-align: center; padding: 16px; font-size: 14px; border-top: 5px solid var(--gold); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    .contact a:hover, .contact a:active, .contact a:focus,
+    nav a:hover, nav a:active, nav a:focus {
+      box-shadow: 0 0 12px 4px rgba(244, 209, 58, 0.9), 0 0 28px 10px rgba(244, 209, 58, 0.5);
+      transform: scale(1.08);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Wenga logo">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="garment-design.html">Garment Design</a>
+      <a href="fashion-classes.html">Fashion Classes</a>
+      <a href="embroidery.html">Embroidery</a>
+      <a href="laundry.html">Laundry</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Embroidery</h1>
+    <p>Beautiful embroidery designs for any garment.</p>
+  </div>
+
+  <section>
+    <h2>What we embroider</h2>
+    <ul>
+      <li>Names, logos and badges on uniforms</li>
+      <li>Decorative patterns on dresses and shirts</li>
+      <li>Custom designs for gifts and events</li>
+      <li>Team and company wear</li>
+    </ul>
+    <p>Send us your design idea or logo and we will give you a price.</p>
+  </section>
+
+  <section class="center">
+    <h2>Design Samples</h2>
+    <p class="hint">Tap any photo to see it bigger, then order that design on WhatsApp.</p>
+    <div class="strip">
+      <div class="strip-track">
+        <img src="embroidery-1.jpg" data-caption="Poppy design on knitwear" alt="Poppy design on knitwear" onerror="this.style.display='none'">
+        <img src="embroidery-2.jpg" data-caption="Flower design" alt="Flower design" onerror="this.style.display='none'">
+        <img src="embroidery-3.jpg" data-caption="Names on towels" alt="Names on towels" onerror="this.style.display='none'">
+        <img src="embroidery-4.jpg" data-caption="Badges and patches" alt="Badges and patches" onerror="this.style.display='none'">
+        <img src="embroidery-5.jpg" data-caption="Uniform caps and shirts" alt="Uniform caps and shirts" onerror="this.style.display='none'">
+        <img src="embroidery-6.jpg" data-caption="Club and national badges" alt="Club and national badges" onerror="this.style.display='none'">
+        <img src="embroidery-7.jpg" data-caption="Rank and badge patches" alt="Rank and badge patches" onerror="this.style.display='none'">
+        <img src="embroidery-8.jpg" data-caption="Peacock hand embroidery" alt="Peacock hand embroidery" onerror="this.style.display='none'">
+        <!-- Same photos again so the slide loops without a gap -->
+        <img src="embroidery-1.jpg" data-caption="Poppy design on knitwear" alt="" aria-hidden="true" onerror="this.style.display='none'">
+        <img src="embroidery-2.jpg" data-caption="Flower design" alt="" aria-hidden="true" onerror="this.style.display='none'">
+        <img src="embroidery-3.jpg" data-caption="Names on towels" alt="" aria-hidden="true" onerror="this.style.display='none'">
+        <img src="embroidery-4.jpg" data-caption="Badges and patches" alt="" aria-hidden="true" onerror="this.style.display='none'">
+        <img src="embroidery-5.jpg" data-caption="Uniform caps and shirts" alt="" aria-hidden="true" onerror="this.style.display='none'">
+        <img src="embroidery-6.jpg" data-caption="Club and national badges" alt="" aria-hidden="true" onerror="this.style.display='none'">
+        <img src="embroidery-7.jpg" data-caption="Rank and badge patches" alt="" aria-hidden="true" onerror="this.style.display='none'">
+        <img src="embroidery-8.jpg" data-caption="Peacock hand embroidery" alt="" aria-hidden="true" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <h2>Embroidery Gallery</h2>
+    <div class="gallery">
+      <figure data-label="Poppy design"><img src="embroidery-1.jpg" alt="Poppy design on knitwear" onerror="this.style.display='none'"><figcaption>Poppy design on knitwear</figcaption></figure>
+      <figure data-label="Flower design"><img src="embroidery-2.jpg" alt="Flower design" onerror="this.style.display='none'"><figcaption>Flower design</figcaption></figure>
+      <figure data-label="Names on towels"><img src="embroidery-3.jpg" alt="Names on towels" onerror="this.style.display='none'"><figcaption>Names on towels</figcaption></figure>
+      <figure data-label="Badges and patches"><img src="embroidery-4.jpg" alt="Badges and patches" onerror="this.style.display='none'"><figcaption>Badges and patches</figcaption></figure>
+      <figure data-label="Uniform caps and shirts"><img src="embroidery-5.jpg" alt="Uniform caps and shirts" onerror="this.style.display='none'"><figcaption>Uniform caps and shirts</figcaption></figure>
+      <figure data-label="Club and national badges"><img src="embroidery-6.jpg" alt="Club and national badges" onerror="this.style.display='none'"><figcaption>Club and national badges</figcaption></figure>
+      <figure data-label="Rank and badge patches"><img src="embroidery-7.jpg" alt="Rank and badge patches" onerror="this.style.display='none'"><figcaption>Rank and badge patches</figcaption></figure>
+      <figure data-label="Peacock hand embroidery"><img src="embroidery-8.jpg" alt="Peacock hand embroidery" onerror="this.style.display='none'"><figcaption>Peacock hand embroidery</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Do you want this design or similar?</h2>
+    <p>Contact or message us on WhatsApp, by phone or by email.</p>
+    <a class="whatsapp" href="contact.html">Contact us</a>
+  </section>
+
+  <footer>&copy; 2026 Wenga Best Tailors & Tuition Center - Embroidery Design & Laundry</footer>
+
+  <div id="viewer">
+    <button id="closeViewer" aria-label="Close">&times;</button>
+    <img id="viewerImg" alt="">
+    <p id="viewerCap"></p>
+    <a id="viewerOrder" class="order" href="contact.html">Do you want this design or similar? Contact us</a>
+  </div>
+
+  <script>
+    var viewer = document.getElementById('viewer');
+    var viewerImg = document.getElementById('viewerImg');
+    var viewerCap = document.getElementById('viewerCap');
+    var viewerOrder = document.getElementById('viewerOrder');
+
+    function openViewer(img, caption) {
+      viewerImg.src = img.src;
+      viewerCap.textContent = caption;
+      viewer.classList.add('open');
+    }
+    function closeViewer() { viewer.classList.remove('open'); }
+
+    document.querySelectorAll('.gallery figure').forEach(function (fig) {
+      fig.addEventListener('click', function () {
+        var img = fig.querySelector('img');
+        if (!img || img.style.display === 'none') { return; }
+        var cap = fig.querySelector('figcaption');
+        openViewer(img, cap ? cap.textContent : img.alt);
+      });
+    });
+    document.querySelectorAll('.strip img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        openViewer(img, img.getAttribute('data-caption') || '');
+      });
+    });
+
+    document.getElementById('closeViewer').addEventListener('click', closeViewer);
+    viewer.addEventListener('click', function (e) { if (e.target === viewer) { closeViewer(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeViewer(); } });
+  </script>
+
+</body>
+</html>

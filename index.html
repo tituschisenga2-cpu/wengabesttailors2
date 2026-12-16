@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wenga Best Tailors & Tuition Center</title>
+  <style>
+    :root { --green: #0B7A2B; --red: #D62828; --gold: #F4D13A; --navy: #14226B; --white: #ffffff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; color: var(--navy); background: var(--white); line-height: 1.6; }
+    header { background: var(--navy); text-align: center; padding: 16px; border-bottom: 5px solid var(--gold); }
+    header img { max-width: 180px; background: var(--white); border-radius: 10px; padding: 6px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+    nav a { color: var(--white); text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: 14px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    nav a:hover { background: var(--red); }
+
+    /* Sliding text banner */
+    .marquee { background: var(--gold); color: var(--navy); overflow: hidden; white-space: nowrap; padding: 10px 0; font-weight: bold; font-size: 18px; border-bottom: 3px solid var(--green); }
+    .marquee span { display: inline-block; padding-left: 100%; animation: slide 14s linear infinite; }
+    @keyframes slide { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    /* Top banner: photos slide up one after another */
+    .hero {
+      position: relative; overflow: hidden; color: var(--white); text-align: center;
+      height: 80vh; min-height: 480px; max-height: 640px;
+      display: flex; align-items: flex-end; justify-content: center;
+      background: linear-gradient(135deg, var(--green), var(--navy));
+    }
+    .slides { position: absolute; inset: 0; }
+    .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transform: translateY(100%); transition: transform 1.1s ease; will-change: transform; }
+    .slide.active { transform: translateY(0); }
+    .slide.leaving { transform: translateY(-100%); }
+    /* Dark tint, strongest at the bottom where the title and buttons sit */
+    .hero-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20, 34, 107, 0.25) 0%, rgba(20, 34, 107, 0.10) 30%, rgba(10, 16, 55, 0.80) 68%, rgba(10, 16, 55, 0.94) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 0 20px 30px; max-width: 700px; }
+    .hero h1 { font-size: 32px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.8); margin-bottom: 8px; }
+    .hero p { max-width: 520px; margin: 0 auto 18px; text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.8); }
+    .hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn { display: inline-block; background: var(--gold); color: var(--navy); padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn.light { background: var(--white); }
+    .btn:hover { background: var(--red); color: var(--white); }
+
+    section { padding: 40px 20px; max-width: 900px; margin: auto; animation: fadeUp 1s ease both; }
+    h2 { text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 24px; border-bottom: 3px solid var(--gold); display: inline-block; padding-bottom: 4px; }
+    .center { text-align: center; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .card { border: 2px solid var(--green); border-radius: 18px; padding: 20px; text-align: center; box-shadow: 0 6px 18px rgba(20, 34, 107, 0.15); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card h3 { color: var(--green); font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    a.card { display: block; text-decoration: none; color: inherit; cursor: pointer; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+    @media (min-width: 700px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 699px) { .gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; } }
+    .gallery figure { position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; cursor: pointer; background: linear-gradient(135deg, var(--green), var(--navy)); box-shadow: 0 6px 18px rgba(20, 34, 107, 0.2); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .gallery figure::before { content: attr(data-label); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; color: var(--white); font-weight: bold; font-size: 14px; }
+    .gallery img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; transition: transform 0.4s ease; }
+    .gallery figure:hover, .gallery figure:active { transform: translateY(-4px) scale(1.02); box-shadow: 0 0 14px 5px rgba(244, 209, 58, 0.8); }
+    .gallery figure:hover img { transform: scale(1.08); }
+    .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 8px; color: var(--white); font-size: 13px; font-weight: bold; text-align: center; background: linear-gradient(transparent, rgba(20, 34, 107, 0.88)); }
+    .hint { font-size: 14px; margin-bottom: 8px; }
+
+    /* Tap-to-enlarge viewer */
+    #viewer { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(10, 16, 55, 0.95); align-items: center; justify-content: center; flex-direction: column; padding: 16px; }
+    #viewer.open { display: flex; }
+    #viewer img { max-width: 100%; max-height: 70vh; border-radius: 14px; border: 3px solid var(--gold); }
+    #viewer p { color: var(--white); margin-top: 12px; font-weight: bold; text-align: center; }
+    #viewer .order { display: inline-block; margin-top: 12px; background: var(--green); color: var(--white); text-decoration: none; font-weight: bold; padding: 12px 22px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+    #viewer .order:active { box-shadow: 0 0 12px 4px rgba(244, 209, 58, 0.9); transform: scale(1.05); }
+    #closeViewer { position: absolute; top: 14px; right: 14px; background: var(--gold); color: var(--navy); border: 0; border-radius: 50%; width: 42px; height: 42px; font-size: 22px; font-weight: bold; cursor: pointer; }
+
+    .contact { background: #f5f5f5; text-align: center; max-width: none; }
+    .contact a { display: block; max-width: 280px; margin: 10px auto; padding: 12px; border-radius: 8px; color: var(--white); text-decoration: none; font-weight: bold; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .whatsapp { background: var(--green); font-size: 18px; }
+    .facebook { background: var(--navy); }
+    .email { background: var(--red); }
+    footer { background: var(--navy); color: var(--white); text-align: center; padding: 16px; font-size: 14px; border-top: 5px solid var(--gold); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Glow and grow on hover or tap */
+    .btn:hover, .btn:active, .btn:focus,
+    .contact a:hover, .contact a:active, .contact a:focus,
+    nav a:hover, nav a:active, nav a:focus {
+      box-shadow: 0 0 12px 4px rgba(244, 209, 58, 0.9), 0 0 28px 10px rgba(244, 209, 58, 0.5);
+      transform: scale(1.08);
+      outline: none;
+    }
+    a.card:hover, a.card:active { box-shadow: 0 0 14px 5px rgba(11, 122, 43, 0.6); transform: translateY(-6px) scale(1.03); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Wenga logo">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="garment-design.html">Garment Design</a>
+      <a href="fashion-classes.html">Fashion Classes</a>
+      <a href="embroidery.html">Embroidery</a>
+      <a href="laundry.html">Laundry</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="marquee"><span>Wenga Best Tailors & Tuition Center &nbsp;&bull;&nbsp; Embroidery Design & Laundry &nbsp;&bull;&nbsp; Contact us for orders, classes and laundry</span></div>
+
+  <div class="hero" id="home">
+    <div class="slides">
+      <img class="slide" src="home-1.jpg" alt="Red evening dress" onerror="this.style.display='none'">
+      <img class="slide" src="home-2.jpg" alt="Gold satin dress" onerror="this.style.display='none'">
+      <img class="slide" src="home-3.jpg" alt="Three-piece suit" onerror="this.style.display='none'">
+      <img class="slide" src="home-4.jpg" alt="Embroidered African print top" onerror="this.style.display='none'">
+      <img class="slide" src="home-5.jpg" alt="Handmade tote bag" onerror="this.style.display='none'">
+      <img class="slide" src="home-6.jpg" alt="Batik tote bag" onerror="this.style.display='none'">
+      <img class="slide" src="home-7.jpg" alt="Embroidered uniform caps and shirts" onerror="this.style.display='none'">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <h1>Wenga Best Tailors & Tuition Center</h1>
+      <p>Quality garment design, fashion design classes, embroidery and laundry services, all in one place.</p>
+      <div class="hero-buttons">
+        <a class="btn" href="contact.html">Contact us</a>
+        <a class="btn light" href="#services">Our Services</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" class="center">
+    <h2>Our Services</h2>
+    <div class="services">
+      <a class="card" href="garment-design.html"><h3>Garment Design</h3><p>Custom clothes made to fit you perfectly.</p></a>
+      <a class="card" href="fashion-classes.html"><h3>Fashion Classes</h3><p>Learn fashion and design with hands-on tuition.</p></a>
+      <a class="card" href="embroidery.html"><h3>Embroidery</h3><p>Beautiful embroidery designs for any garment.</p></a>
+      <a class="card" href="laundry.html"><h3>Laundry</h3><p>Clean, fresh and neatly finished laundry.</p></a>
+    </div>
+  </section>
+
+  <section id="gallery" class="center">
+    <h2>Our Work</h2>
+    <p class="hint">Tap any photo to see it bigger, then ask for that style on WhatsApp.</p>
+    <div class="gallery">
+      <figure data-label="Evening wear"><img src="home-1.jpg" alt="Custom evening wear" onerror="this.style.display='none'"><figcaption>Custom evening wear</figcaption></figure>
+      <figure data-label="Satin dress"><img src="home-2.jpg" alt="Satin dress, front, back and side" onerror="this.style.display='none'"><figcaption>Satin dress, front, back and side</figcaption></figure>
+      <figure data-label="Three-piece suit"><img src="home-3.jpg" alt="Three-piece suit with bow tie" onerror="this.style.display='none'"><figcaption>Three-piece suit with bow tie</figcaption></figure>
+      <figure data-label="Embroidered top"><img src="home-4.jpg" alt="Embroidered African print top" onerror="this.style.display='none'"><figcaption>Embroidered African print top</figcaption></figure>
+      <figure data-label="Tote bag"><img src="home-5.jpg" alt="Handmade tote bag" onerror="this.style.display='none'"><figcaption>Handmade tote bag</figcaption></figure>
+      <figure data-label="Batik tote bag"><img src="home-6.jpg" alt="Batik tote bag" onerror="this.style.display='none'"><figcaption>Batik tote bag</figcaption></figure>
+      <figure data-label="Uniform caps and shirts"><img src="home-7.jpg" alt="Embroidered uniform caps and shirts" onerror="this.style.display='none'"><figcaption>Embroidered uniform caps and shirts</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Do you want this style or similar?</h2>
+    <p>Contact or message us on WhatsApp, by phone or by email.</p>
+    <a class="whatsapp" href="contact.html">Contact us</a>
+  </section>
+
+  <footer>&copy; 2026 Wenga Best Tailors & Tuition Center - Embroidery Design & Laundry</footer>
+
+  <div id="viewer">
+    <button id="closeViewer" aria-label="Close">&times;</button>
+    <img id="viewerImg" alt="">
+    <p id="viewerCap"></p>
+    <a id="viewerOrder" class="order" href="contact.html">Do you want this style or similar? Contact us</a>
+  </div>
+
+  <script>
+    /* Photo banner: each photo slides up, one every 5 seconds */
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      if (!slides.length) { return; }
+      var current = 0;
+      slides[0].classList.add('active');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || slides.length < 2) { return; }
+
+      function next() {
+        // skip any photo that failed to load
+        var tries = 0, n = current;
+        do { n = (n + 1) % slides.length; tries++; } while (slides[n].style.display === 'none' && tries < slides.length);
+        if (n === current) { return; }
+        var cur = slides[current], nxt = slides[n];
+        nxt.style.transition = 'none';
+        nxt.classList.remove('active', 'leaving');
+        nxt.style.transform = 'translateY(100%)';
+        void nxt.offsetHeight;
+        nxt.style.transition = '';
+        nxt.style.transform = '';
+        nxt.classList.add('active');
+        cur.classList.remove('active');
+        cur.classList.add('leaving');
+        current = n;
+      }
+      setInterval(next, 5000);
+    })();
+
+    /* Tap-to-enlarge with WhatsApp order button */
+    var viewer = document.getElementById('viewer');
+    var viewerImg = document.getElementById('viewerImg');
+    var viewerCap = document.getElementById('viewerCap');
+    var viewerOrder = document.getElementById('viewerOrder');
+
+    function closeViewer() { viewer.classList.remove('open'); }
+
+    document.querySelectorAll('.gallery figure').forEach(function (fig) {
+      fig.addEventListener('click', function () {
+        var img = fig.querySelector('img');
+        if (!img || img.style.display === 'none') { return; }
+        var cap = fig.querySelector('figcaption');
+        var caption = cap ? cap.textContent : img.alt;
+        viewerImg.src = img.src;
+        viewerCap.textContent = caption;
+        viewer.classList.add('open');
+      });
+    });
+
+    document.getElementById('closeViewer').addEventListener('click', closeViewer);
+    viewer.addEventListener('click', function (e) { if (e.target === viewer) { closeViewer(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeViewer(); } });
+  </script>
+
+</body>
+</html>
