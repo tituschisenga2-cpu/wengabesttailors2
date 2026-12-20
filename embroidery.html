@@ -76,12 +76,14 @@
       outline: none;
     }
   </style>
+  <link rel="stylesheet" href="modern.css">
 </head>
 <body>
 
   <header>
-    <img src="logo.png" alt="Wenga logo">
-    <nav>
+    <a class="brand" href="index.html"><img src="logo.png" alt="Wenga logo"><span>Wenga Best<br>Tailors</span></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav id="mainNav">
       <a href="index.html">Home</a>
       <a href="garment-design.html">Garment Design</a>
       <a href="fashion-classes.html">Fashion Classes</a>
@@ -196,5 +198,6 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeViewer(); } });
   </script>
 
+  <script src="modern.js"></script>
 </body>
 </html>
