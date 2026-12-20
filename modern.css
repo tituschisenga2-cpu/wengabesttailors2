@@ -69,3 +69,52 @@ footer.site-footer { background: var(--navy); color: #fff; text-align: left; pad
 .faq details p { margin-top: 8px; }
 .cta-end { max-width: none; background: #f5f5f5; text-align: center; }
 .cta-end .btn { box-shadow: 0 4px 12px rgba(20, 34, 107, 0.3); margin: 4px; }
+
+/* ===== Page themes ===== */
+.theme-navy { background: #0E1A4F; color: #fff; }
+.theme-navy section h2 { color: var(--gold); }
+.theme-navy .band h2 { color: #fff; }
+.theme-navy .hint { color: #dfe3f7; }
+.theme-navy .trust, .theme-navy .contact, .theme-navy .cta-end { background: #0A1238; }
+.theme-navy .trust span { background: #162466; color: #fff; border-color: var(--gold); }
+.theme-navy ul, .theme-navy .svc, .theme-navy .step, .theme-navy .faq details, .theme-navy form, .theme-navy .info { background: #162466; color: #fff; border: 1px solid rgba(244,209,58,0.35); box-shadow: none; }
+.theme-navy .svc { border-top-width: 5px; }
+.theme-navy .svc .ico { background: rgba(255,255,255,0.1); }
+.theme-navy .svc .more { color: var(--gold); }
+.theme-navy .faq summary::after { color: var(--gold); }
+.theme-navy .band { background: linear-gradient(135deg,#7a0f16,#D62828); }
+.theme-navy .filters button { background: transparent; color: var(--gold); border-color: var(--gold); }
+.theme-navy .filters button.on { background: var(--gold); color: var(--navy); }
+.theme-navy .error { color: #ff9a9a; }
+.theme-navy .info h3 { color: var(--gold); }
+.theme-navy footer.site-footer { background: #0A1238; }
+.theme-navy header { background: #0A1238; }
+.theme-navy header nav { background: #0A1238; }
+@media (min-width: 960px) { .theme-navy header nav, .theme-navy header nav.open { background: none; } }
+
+.theme-black { background: #101010; color: #fff; }
+.theme-black section h2 { color: var(--gold); }
+.theme-black .band h2 { color: #fff; }
+.theme-black .hint { color: #dfe3f7; }
+.theme-black .trust, .theme-black .contact, .theme-black .cta-end { background: #000; }
+.theme-black .trust span { background: #1c1c1c; color: #fff; border-color: var(--gold); }
+.theme-black ul, .theme-black .svc, .theme-black .step, .theme-black .faq details, .theme-black form, .theme-black .info { background: #1c1c1c; color: #fff; border: 1px solid rgba(244,209,58,0.5); box-shadow: none; }
+.theme-black .svc { border-top-width: 5px; }
+.theme-black .svc .ico { background: rgba(255,255,255,0.1); }
+.theme-black .svc .more { color: var(--gold); }
+.theme-black .faq summary::after { color: var(--gold); }
+.theme-black .band { background: linear-gradient(135deg,#1a1a1a,#4a3500); }
+.theme-black .filters button { background: transparent; color: var(--gold); border-color: var(--gold); }
+.theme-black .filters button.on { background: var(--gold); color: var(--navy); }
+.theme-black .error { color: #ff9a9a; }
+.theme-black .info h3 { color: var(--gold); }
+.theme-black footer.site-footer { background: #000; }
+.theme-black header { background: #000; }
+.theme-black header nav { background: #000; }
+@media (min-width: 960px) { .theme-black header nav, .theme-black header nav.open { background: none; } }
+
+.theme-black .btn.light { background: #fff; }
+.theme-cream { background: #FBF4E2; }
+.theme-cream .trust, .theme-cream .contact, .theme-cream .cta-end { background: #F3E7C3; }
+.theme-cream .info { background: #fff; box-shadow: 0 6px 18px rgba(20, 34, 107, 0.12); }
+.theme-cream h2 { color: var(--navy); }
