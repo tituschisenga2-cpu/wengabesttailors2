@@ -37,6 +37,8 @@ footer.site-footer { background: var(--navy); color: #fff; text-align: left; pad
 .site-footer a { color: #fff; text-decoration: none; display: block; padding: 4px 0; }
 .site-footer a:hover { color: var(--gold); }
 .site-footer .slogan { font-style: italic; color: var(--gold); margin-top: 8px; }
+.foot-pay { max-width: 900px; margin: 24px auto 0; text-align: center; }
+.foot-pay p { font-size: 13px; margin-top: 8px; opacity: 0.9; }
 .foot-bottom { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 13px; }
 
 /* Home sections */
