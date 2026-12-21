@@ -118,3 +118,38 @@
   }
   if (current === 'ny') { applyLang('ny'); }
 })();
+
+/* Visitor counting (GoatCounter: no cookies, no personal data) */
+(function () {
+  var s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('data-goatcounter', 'https://wengabesttailors.goatcounter.com/count');
+  s.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(s);
+
+  window.wengaTrack = function (name) {
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: name, title: name, event: true });
+      }
+    } catch (e) {}
+  };
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) { return; }
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me/') !== -1) {
+      var m = h.match(/wa\.me\/(\d+)/);
+      window.wengaTrack('whatsapp-tap-' + (m ? m[1] : 'unknown'));
+    } else if (h.indexOf('tel:') === 0) {
+      window.wengaTrack('call-tap-' + h.replace(/\D/g, ''));
+    } else if (h.indexOf('mailto:') === 0) {
+      window.wengaTrack('email-tap');
+    } else if (h.indexOf('facebook.com') !== -1) {
+      window.wengaTrack('facebook-tap');
+    } else if (h.indexOf('maps.app.goo.gl') !== -1) {
+      window.wengaTrack('directions-tap');
+    }
+  }, true);
+})();
